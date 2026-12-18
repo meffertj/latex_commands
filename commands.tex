@@ -1,0 +1,164 @@
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{enumerate}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,patterns,intersections,through}
+\usepackage{amsopn}
+\usepackage{todonotes}
+\usepackage{xifthen}
+\usepackage{xparse}
+\usepackage{stmaryrd}
+
+% set theoremstyles
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{notation}{Notation}[section]
+\newtheorem{ex}[definition]{Example}
+\newtheorem{wdh}[definition]{Reminder}
+\newtheorem{rmk}[definition]{Remark}
+\newtheorem{tangent}[definition]{Tangent}
+\newtheorem{obs}[definition]{Observation}
+\newtheorem{question}[definition]{Question}
+\newtheorem*{answer}{Answer}
+\newtheorem{quotedef}[definition]{"Definition"}
+\newtheorem{fact}[definition]{Fact}
+\newtheorem*{conv}{Convention}
+\newtheorem{construction}{Construction}
+\theoremstyle{plain}
+\newtheorem*{claim}{Claim}
+\newtheorem{thm}[definition]{Theorem}
+\newtheorem*{thm*}{Theorem}
+\newtheorem{lem}[definition]{Lemma}
+\newtheorem*{lem*}{Lemma}
+\newtheorem{cor}[definition]{Corollary}
+\newtheorem{prop}[definition]{Proposition}
+\newtheorem*{notion*}{Notion}
+
+% theoremstyle for Note: instead of Note.
+\newtheoremstyle{noteStyle} % name
+{3pt}                    % Space above
+{3pt}                    % Space below
+{\normalfont}               % Body font (italic)
+{}                       % Indent amount
+{\bfseries}              % Theorem head font (bold)
+{:}                      % Punctuation after theorem head (colon)
+{.5em}                   % Space after theorem head
+{}                       % Theorem head spec (empty)
+
+% Apply the custom style only to note
+\theoremstyle{noteStyle}
+\newtheorem*{note}{Note}
+
+
+% a todo command
+\newcommand{\julianinline}[1]{\todo[inline,color=teal!50]{#1}}
+
+% commands from the reciprocity/splitting text
+\newcommand{\spl}{\text{spl}(f)}
+\newcommand{\oc}{\mathcal O} % Oc stands for O cal bcs of mathcal O
+\newcommand{\p}{\mathfrak p}
+\newcommand{\pf}{\mathfrak P} % Pf bcs of mathfrak P
+\newcommand{\factor}{p \oc_K = \pf_1^{e_1} \cdots \pf_g^{e_g}}
+\newcommand{\bb}{\mathbb}
+\newcommand{\lpq}{\left(\frac{q}{p}\right)}
+\newcommand{\lqp}{\left(\frac{p}{q}\right)}
+\newcommand{\gal}{\mathrm{Gal}}
+\newcommand{\g}{\mathrm{G}}
+\newcommand{\ip}{\mathrm{I}}
+\newcommand{\zp}{\bb Z/p\bb Z}
+\newcommand{\zpu}{(\bb Z/p\bb Z)^\times}
+
+% commands from the curves text
+\newcommand{\gkk}{\mathrm{G}_{\Bar{K}/K}}
+\newcommand{\kx}{K[X]}
+\newcommand{\bkx}{\Bar{K}[X]}
+
+% commands from the topological groups text
+\newcommand{\blank}{{-}}
+\DeclareRobustCommand\longtwoheadrightarrow{\relbar\joinrel\twoheadrightarrow}
+\newenvironment{map}
+{
+	\begin{array}{r@{\quad}c@{\quad}l}
+}		
+{	
+	\end{array} 
+}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\restr}[2]{\left.#1\right|_{#2}}
+		
+
+
+% commands from the ALGANT text
+\newcommand{\polkn}{K[X_1, \dots, X_n]}
+
+% commands from EC seminar
+\newcommand{\slz}{\mathrm{SL}_2(\bb Z)}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\mat}{ \begin{bmatrix} a & b \\ c & d\end{bmatrix} }
+\newcommand{\matb}[4]{ \begin{bmatrix} #1 & #2 \\ #3 & #4\end{bmatrix} }
+\newcommand{\vectb}[2]{ \begin{bmatrix} #1 \\ #2 \end{bmatrix} }
+\newcommand{\idmat}{ \begin{bmatrix} 1 & 0 \\ 0 & 1\end{bmatrix} }
+%\newcommand{\rm}[1]{\mathrm{#1}}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\lmt}{\longmapsto}
+\newcommand{\spac}{\text{\space}}
+\newcommand{\modn}[1]{\spac\mathrm{mod}\spac #1}
+\newcommand{\zn}[1]{\bb Z/#1\bb Z}
+
+% commands from the CFT I.3 talk
+\newcommand{\zg}{\bb Z[G]}
+\newcommand{\sigq}{(\sigma_1,\dots, \sigma_q)}
+%\RenewDocumentCommand{\ker}{m o}{%
+%	\operatorname{\mathrm{ker}}\left(#1\IfValueT{#2}{_{#2}}\right)%
+%}
+
+%\NewDocumentCommand{\im}{m o}{%
+%	\operatorname{\mathrm{im}}\left(#1\IfValueT{#2}{_{#2}}\right)%
+%}
+\renewcommand{\ker}[1]{\mathrm{ker}\,#1}
+\newcommand{\im}[1]{\mathrm{im}\,#1}
+\newcommand{\coker}[1]{\mathrm{coker}\,#1}
+\NewDocumentCommand{\cg}{m O{q}}{%
+	H^{#2}(G,#1)%
+}
+
+\NewDocumentCommand{\ses}{m m m o o}{%
+	0 \lra #1 \xlongrightarrow{\IfValueT{#4}{#4}} #2 \xlongrightarrow{\IfValueT{#5}{#5}} #3 \lra 0%
+}
+
+\renewcommand{\hom}{\mathrm{Hom}}
+\newcommand{\sesdef}{\ses{A}{B}{C}[i][j]}
+\newcommand{\gab}{G^{\mathrm{ab}}}
+
+% AG examples
+\newcommand{\set}{\mathsf{Set}}
+\newcommand{\ab}{\mathsf{Ab}}
+\newcommand{\ring}{\mathsf{Ring}}
+\newcommand{\cop}{\mathcal{C}^{\mathrm{op}}}
+\newcommand{\mor}{\mathrm{Mor}}
+\newcommand{\op}{^{\mathrm{op}}}
+
+\newcommand{\spec}[1][A]{\mathrm{Spec}\,#1}
+
+
+% gilles castel lecture macro
+\makeatother
+\def\@lecture{}%
+\newcommand{\lecture}[3]{
+    \ifthenelse{\isempty{#3}}{%
+            \hline
+	    \def\@lecture{Lecture #1}%
+    }{%
+	\hline
+        \def\@lecture{Lecture #1: #3}%
+    }%
+    \subsection*{\@lecture}
+    \marginpar{\small\textsf{\mbox{#2}}}
+}
+\makeatletter
+
+
+% marks passages that were drafted by Claude and are uncertain -- proofread these
+\newcommand{\unsure}[1]{\todo[inline,color=orange!80,bordercolor=red]{\textbf{CHECK:} #1}}
